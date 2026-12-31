@@ -14,8 +14,34 @@ permissions:
   actions: read
 
 jobs:
+  detect:
+    name: Detect supported source
+    runs-on: ubuntu-latest
+    outputs:
+      javascript: ${{ steps.detect.outputs.javascript }}
+      python: ${{ steps.detect.outputs.python }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        shell: bash
+        run: |
+          if git ls-files '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' | grep -q .; then
+            echo "javascript=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "javascript=false" >> "$GITHUB_OUTPUT"
+          fi
+          if git ls-files '*.py' | grep -q .; then
+            echo "python=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "python=false" >> "$GITHUB_OUTPUT"
+          fi
+
   codeql:
-    name: CodeQL
+    name: CodeQL (${{ matrix.language }})
+    needs: detect
+    if: |
+      (matrix.language == 'javascript-typescript' && needs.detect.outputs.javascript == 'true') ||
+      (matrix.language == 'python' && needs.detect.outputs.python == 'true')
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
