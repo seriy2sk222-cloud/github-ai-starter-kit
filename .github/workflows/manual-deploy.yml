@@ -1,0 +1,27 @@
+name: Manual deployment placeholder
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Deployment target identifier (no credentials)"
+        required: true
+        type: string
+      confirm:
+        description: "Type DEPLOY to confirm the manual request"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  approval-gate:
+    if: github.event.inputs.confirm == 'DEPLOY'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Explain next step
+        run: |
+          echo "Approval gate passed for target: ${{ inputs.target }}"
+          echo "No deployment command is configured. Add a reviewed, project-specific deploy step."
