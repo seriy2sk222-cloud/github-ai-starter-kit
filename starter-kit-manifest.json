@@ -1,0 +1,45 @@
+{
+  "name": "GitHub AI Starter Kit",
+  "profile": {
+    "visibility": "public",
+    "stack": "all",
+    "automation": "safe"
+  },
+  "files": [
+    ".agents/skills/README.md",
+    ".agents/skills/code-review/SKILL.md",
+    ".agents/skills/debugging/SKILL.md",
+    ".agents/skills/documentation/SKILL.md",
+    ".agents/skills/release-preparation/SKILL.md",
+    ".agents/skills/task-planning/SKILL.md",
+    ".agents/skills/testing/SKILL.md",
+    ".env.example",
+    ".github/CODEOWNERS",
+    ".github/FUNDING.yml",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
+    ".github/dependabot.yml",
+    ".github/pull_request_template.md",
+    ".github/workflows/ci.yml",
+    ".github/workflows/dependency-review.yml",
+    ".github/workflows/manual-deploy.yml",
+    ".github/workflows/security.yml",
+    ".gitignore",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "docs/ARCHITECTURE.md",
+    "docs/CHATGPT_CODEX_SETUP.md",
+    "docs/CONVENTIONS.md",
+    "docs/PROJECT_BOOTSTRAP.md",
+    "docs/SAFE_AUTOMATION.md",
+    "docs/STACK_GUIDES.md"
+  ],
+  "notes": [
+    "No automatic merge or production deployment is configured.",
+    "Review action versions and replace placeholder CODEOWNERS.",
+    "Adapt CI commands to the real project before relying on required checks."
+  ]
+}
