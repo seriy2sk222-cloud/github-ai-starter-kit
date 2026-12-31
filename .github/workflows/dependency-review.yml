@@ -7,7 +7,26 @@ permissions:
   contents: read
 
 jobs:
+  detect:
+    name: Detect dependency manifests
+    runs-on: ubuntu-latest
+    outputs:
+      manifests: ${{ steps.detect.outputs.manifests }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        shell: bash
+        run: |
+          if git ls-files 'package-lock.json' 'npm-shrinkwrap.json' 'pnpm-lock.yaml' 'yarn.lock' 'requirements.txt' 'Pipfile.lock' 'poetry.lock' 'uv.lock' 'Cargo.lock' 'go.sum' 'Gemfile.lock' 'composer.lock' | grep -q .; then
+            echo "manifests=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "manifests=false" >> "$GITHUB_OUTPUT"
+          fi
+
   dependency-review:
+    name: dependency-review
+    needs: detect
+    if: needs.detect.outputs.manifests == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
