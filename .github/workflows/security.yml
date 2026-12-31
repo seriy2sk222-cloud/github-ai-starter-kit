@@ -59,3 +59,20 @@ jobs:
         with:
           languages: python
       - uses: github/codeql-action/analyze@v3
+
+  security-result:
+    name: security-result
+    needs: [detect, codeql-javascript, codeql-python]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require successful detection and any applicable CodeQL jobs
+        shell: bash
+        env:
+          DETECT_RESULT: ${{ needs.detect.result }}
+          JAVASCRIPT_RESULT: ${{ needs.codeql-javascript.result }}
+          PYTHON_RESULT: ${{ needs.codeql-python.result }}
+        run: |
+          test "$DETECT_RESULT" = "success"
+          test "$JAVASCRIPT_RESULT" = "success" -o "$JAVASCRIPT_RESULT" = "skipped"
+          test "$PYTHON_RESULT" = "success" -o "$PYTHON_RESULT" = "skipped"
