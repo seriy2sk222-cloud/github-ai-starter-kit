@@ -36,20 +36,26 @@ jobs:
             echo "python=false" >> "$GITHUB_OUTPUT"
           fi
 
-  codeql:
-    name: CodeQL (${{ matrix.language }})
+  codeql-javascript:
+    name: CodeQL JavaScript / TypeScript
     needs: detect
-    if: |
-      (matrix.language == 'javascript-typescript' && needs.detect.outputs.javascript == 'true') ||
-      (matrix.language == 'python' && needs.detect.outputs.python == 'true')
+    if: needs.detect.outputs.javascript == 'true'
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [javascript-typescript, python]
     steps:
       - uses: actions/checkout@v4
       - uses: github/codeql-action/init@v3
         with:
-          languages: ${{ matrix.language }}
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v3
+
+  codeql-python:
+    name: CodeQL Python
+    needs: detect
+    if: needs.detect.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: python
       - uses: github/codeql-action/analyze@v3
